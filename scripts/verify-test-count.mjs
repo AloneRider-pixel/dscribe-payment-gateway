@@ -21,7 +21,11 @@ try {
   output = ''
 }
 
-const reported = output.match(/Tests\s+(\d+)\s+passed/)
+// Vitest colours its summary when it detects CI, and an ANSI escape sits between the label and the number, so the
+// count is read from a stripped copy. A guard that cannot read the number must not pass, which is why the fallback
+// still has to find a number rather than defaulting one.
+const plain = output.replace(/\u001b\[[0-9;]*[A-Za-z]/g, '')
+const reported = plain.match(/Tests\s+(\d+)\s+passed/) ?? plain.match(/(\d+)\s+passed/)
 const ran = reported ? Number(reported[1]) : 0
 
 const files = globSync('src/**/__tests__/**/*.{ts,tsx}')
