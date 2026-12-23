@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Type-check
+        run: npm run typecheck
+      - name: Run tests and assert the count
+        run: |
+          set -o pipefail
+          npx vitest run 2>&1 | tee /tmp/vitest-output.txt
+          node scripts/verify-test-count.mjs /tmp/vitest-output.txt
+      - name: Build
+        run: npm run build
