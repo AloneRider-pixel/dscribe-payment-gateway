@@ -1,5 +1,7 @@
 # Paylane - Payment Gateway UI
 
+[![Tests](https://github.com/AloneRider-pixel/dscribe-payment-gateway/actions/workflows/test.yml/badge.svg)](https://github.com/AloneRider-pixel/dscribe-payment-gateway/actions/workflows/test.yml)
+
 A payment checkout built in React and TypeScript for the DScribe React.js Intern assignment.
 
 It is a front-end simulation: a mock gateway decides each attempt, and the UI has to handle
@@ -25,6 +27,14 @@ npm test           # unit tests (vitest)
 ```
 
 Node 18 or newer.
+
+## Tests and CI
+
+`npm test` runs 37 Vitest unit tests across the card and validation helpers and the mock gateway:
+card-number and expiry parsing, Luhn, the amount and currency rules, and every outcome the gateway can return
+including the abort path. CI runs the type check, the suite and the production build on every push, and a
+count assertion (`scripts/verify-test-count.mjs`) fails the run when Vitest executes zero tests or a number that
+does not match the tests defined in the suite - so a green tick means the tests ran, not only that the command exited 0.
 
 ## What the brief asked for, and where it lives
 
